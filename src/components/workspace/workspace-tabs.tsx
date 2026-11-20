@@ -16,11 +16,11 @@ export function WorkspaceTabs() {
 
   return (
     <div className="card-border bg-surface rounded-[1.8rem] p-6">
-      <div role="tablist" aria-label="Workspace sections" className="flex flex-wrap gap-2">
-        {(Object.keys(tabs) as Array<keyof typeof tabs>).map((tab) => {
-          const isSelected = active === tab;
+      <div className="flex flex-wrap gap-2" role="tablist" aria-label="Workspace sections">
+        {Object.keys(tabs).map((tab) => {
           const tabId = `tab-${tab.toLowerCase()}`;
           const panelId = `panel-${tab.toLowerCase()}`;
+          const isSelected = active === tab;
 
           return (
             <button
@@ -30,9 +30,9 @@ export function WorkspaceTabs() {
               role="tab"
               aria-selected={isSelected}
               aria-controls={panelId}
-              onClick={() => setActive(tab)}
-              className={`rounded-full px-4 py-2 text-sm font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ink)] ${
-                isSelected ? "bg-[var(--ink)] text-white" : "border border-[var(--line)] bg-white/80"
+              onClick={() => setActive(tab as keyof typeof tabs)}
+              className={`rounded-full px-4 py-2 text-sm font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-strong)] ${
+                isSelected ? "bg-[var(--ink)] text-white" : "border border-[var(--line)] bg-white/80 hover:bg-white"
               }`}
             >
               {tab}

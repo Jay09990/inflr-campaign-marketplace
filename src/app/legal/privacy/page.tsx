@@ -1,4 +1,14 @@
-﻿import { PublicShell } from "@/components/marketing/public-shell";
+import type { Metadata } from "next";
+import { PublicShell } from "@/components/marketing/public-shell";
+
+export const metadata: Metadata = {
+  title: "Privacy Policy",
+  description:
+    "Read the Privacy Policy for Campaign Marketplace regarding data processing, platform consent, and privacy commitments.",
+  alternates: {
+    canonical: "/legal/privacy",
+  },
+};
 
 export default function PrivacyPage() {
   return (

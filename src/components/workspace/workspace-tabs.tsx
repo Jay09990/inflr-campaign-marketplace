@@ -11,33 +11,34 @@ const tabs = {
   Payments: ["Owner payment confirmed", "KP payout queued", "Influencer payout release after sign-off"]
 };
 
+const TAB_KEYS = Object.keys(tabs) as (keyof typeof tabs)[];
+
 export function WorkspaceTabs() {
   const [active, setActive] = useState<keyof typeof tabs>("Overview");
-  const tabKeys = Object.keys(tabs) as Array<keyof typeof tabs>;
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
 
   const handleKeyDown = (e: KeyboardEvent<HTMLButtonElement>, index: number) => {
     let newIndex = index;
     if (e.key === "ArrowRight") {
-      newIndex = (index + 1) % tabKeys.length;
+      newIndex = (index + 1) % TAB_KEYS.length;
     } else if (e.key === "ArrowLeft") {
-      newIndex = (index - 1 + tabKeys.length) % tabKeys.length;
+      newIndex = (index - 1 + TAB_KEYS.length) % TAB_KEYS.length;
     } else if (e.key === "Home") {
       newIndex = 0;
     } else if (e.key === "End") {
-      newIndex = tabKeys.length - 1;
+      newIndex = TAB_KEYS.length - 1;
     } else {
       return;
     }
     e.preventDefault();
-    setActive(tabKeys[newIndex]);
+    setActive(TAB_KEYS[newIndex]);
     tabRefs.current[newIndex]?.focus();
   };
 
   return (
     <div className="card-border bg-surface rounded-[1.8rem] p-6">
       <div className="flex flex-wrap gap-2" role="tablist" aria-label="Workspace sections">
-        {tabKeys.map((tab, index) => {
+        {TAB_KEYS.map((tab, index) => {
           const tabId = `tab-${tab.toLowerCase()}`;
           const panelId = `panel-${tab.toLowerCase()}`;
           const isSelected = active === tab;

@@ -11,9 +11,6 @@ export const metadata: Metadata = {
   },
   description:
     "Connect business owners, Knowledge Persons, and influencers to launch, manage, and track creator marketing campaigns in one platform.",
-  alternates: {
-    canonical: "./",
-  },
   openGraph: {
     title: "Campaign Marketplace | Influencer & Strategy Operating System",
     description:
@@ -24,7 +21,7 @@ export const metadata: Metadata = {
     type: "website",
   },
   twitter: {
-    card: "summary_large_image",
+    card: "summary",
     title: "Campaign Marketplace | Influencer & Strategy Operating System",
     description:
       "Connect business owners, Knowledge Persons, and influencers to launch, manage, and track creator marketing campaigns in one platform.",

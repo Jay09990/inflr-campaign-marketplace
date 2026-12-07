@@ -4,7 +4,7 @@ import { PublicShell } from "@/components/marketing/public-shell";
 import { trustPillars } from "@/data/mock";
 
 export const metadata: Metadata = {
-  title: "Trust & Safety | Campaign Marketplace",
+  title: "Trust & Safety",
   description:
     "Discover how Campaign Marketplace ensures transparent payments, verified participants, and dispute protection for campaign workflows.",
   alternates: {

@@ -4,7 +4,7 @@ import { Panel } from "@/components/dashboard/panel";
 import { PublicShell } from "@/components/marketing/public-shell";
 
 export const metadata: Metadata = {
-  title: "For Knowledge Persons | Campaign Marketplace",
+  title: "For Knowledge Persons",
   description:
     "Lead strategy for marketing briefs, assemble micro-teams of creator talent, and direct campaign execution.",
   alternates: {

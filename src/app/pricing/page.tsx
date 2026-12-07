@@ -4,7 +4,7 @@ import { PublicShell } from "@/components/marketing/public-shell";
 import { pricingPlans } from "@/data/mock";
 
 export const metadata: Metadata = {
-  title: "Pricing Plans | Campaign Marketplace",
+  title: "Pricing Plans",
   description:
     "Explore transparent pricing models for campaign management, platform transaction fees, and enterprise creator strategies.",
   alternates: {

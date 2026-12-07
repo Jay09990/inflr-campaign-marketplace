@@ -4,7 +4,7 @@ import { Panel } from "@/components/dashboard/panel";
 import { PublicShell } from "@/components/marketing/public-shell";
 
 export const metadata: Metadata = {
-  title: "For Influencers | Campaign Marketplace",
+  title: "For Influencers",
   description:
     "Get structured campaign briefs, deliver clear task scopes, track review milestones, and ensure visible payout execution.",
   alternates: {

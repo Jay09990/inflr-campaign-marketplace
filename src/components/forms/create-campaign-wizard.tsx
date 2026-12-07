@@ -22,7 +22,6 @@ export function CreateCampaignWizard() {
                 step === index ? "bg-[var(--ink)] text-white shadow-sm" : "border border-[var(--line)] bg-white/70 hover:bg-white"
               }`}
             >
-              <span className="sr-only">Step {index + 1}: </span>
               {index + 1}. {item}
             </button>
           ))}

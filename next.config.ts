@@ -3,7 +3,8 @@ import type { NextConfig } from "next";
 // Content Security Policy: defense-in-depth against XSS and unauthorized resource loading
 const cspHeader = [
   "default-src 'self'",
-  "script-src 'self' 'unsafe-inline' 'unsafe-eval'",
+  // Next.js needs 'unsafe-inline' for its hydration scripts; 'unsafe-eval' only for dev tooling.
+  `script-src 'self' 'unsafe-inline'${process.env.NODE_ENV === "development" ? " 'unsafe-eval'" : ""}`,
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob:",
   "font-src 'self' data:",

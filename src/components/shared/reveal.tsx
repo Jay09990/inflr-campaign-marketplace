@@ -15,6 +15,9 @@ export function Reveal({ children, delay = 0 }: RevealProps) {
     const element = ref.current;
     if (!element) return;
 
+    // Skip animation processing when reduced motion is preferred
+    if (window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches) return;
+
     // Use gsap.context to scope GSAP animations and clean them up on unmount.
     const ctx = gsap.context(() => {
       gsap.set(element, { y: 24, opacity: 0 });
